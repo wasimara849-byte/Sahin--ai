@@ -1,7 +1,5 @@
 name: Build APK
-on:
-  push:
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,13 +20,10 @@ jobs:
           flutter create --overwrite --org com.sahin.ai --project-name sahin_ai .
           cp main.dart.bak lib/main.dart
           cp pubspec.bak pubspec.yaml
-          sed -i 's/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle.kts
-          sed -i 's/minSdk = 21/minSdk = 23/g' android/app/build.gradle.kts
           flutter pub get
-          flutter analyze || true
       - name: APK banao
-        run: flutter build apk --release --verbose
+        run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
           name: Sahin-AI-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk

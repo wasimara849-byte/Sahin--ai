@@ -23,7 +23,19 @@ jobs:
           flutter create --overwrite --org com.sahin.ai --project-name sahin_ai .
           cp main.dart.bak lib/main.dart
           cp pubspec.bak pubspec.yaml
-          sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          # minSdk 23 fix - Gradle fail ki main wajah
+          sed -i 's/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle.kts
+          sed -i 's/minSdk = 21/minSdk = 23/g' android/app/build.gradle.kts
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle.kts
+          # Permission sahi tarike se
+          python3 -c "
+          import pathlib
+          p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          t = p.read_text()
+          if 'RECORD_AUDIO' not in t:
+              t = t.replace('<application', '<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />\n    <uses-permission android:name=\"android.permission.INTERNET\" />\n    <application')
+              p.write_text(t)
+          "
           flutter pub get
       - name: License accept karo
         run: yes | flutter doctor --android-licenses

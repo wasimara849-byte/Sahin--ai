@@ -5,12 +5,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+
+      - name: Java setup karo
+        uses: actions/setup-java@v4
         with:
-          flutter-version: '3.22.0'
-      - run: pip install flet
-      - run: flet build apk --project "sahin-ai" --product "Sahin AI"
-      - uses: actions/upload-artifact@v4
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Flutter setup karo
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.24.0'
+
+      - name: Flet install karo
+        run: |
+          pip install flet
+          flutter doctor
+          flutter config --enable-android
+
+      - name: APK banao
+        run: flet build apk --verbose --project "sahin-ai" --product "Sahin AI"
+
+      - name: APK upload karo
+        uses: actions/upload-artifact@v4
         with:
           name: Sahin-AI-APK
           path: build/apk/app-release.apk

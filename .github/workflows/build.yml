@@ -13,7 +13,7 @@ jobs:
         run: |
           cp lib/main.dart main.dart.bak
           cp pubspec.yaml pubspec.bak
-          flutter create --org com.sahin.ai --project-name sahin_ai .
+          flutter create --overwrite --org com.sahin.ai --project-name sahin_ai .
           cp main.dart.bak lib/main.dart
           cp pubspec.bak pubspec.yaml
           flutter pub get

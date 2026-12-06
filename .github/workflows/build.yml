@@ -1,23 +1,25 @@
 name: Build APK
-on: [push]
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-            - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-            - name: Java setup
+      - name: Java setup
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-            - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           flutter-version: '3.27.0'
 
-            - name: Android folder banao
+      - name: Android folder banao
         run: |
           cp lib/main.dart main.dart.bak
           cp pubspec.yaml pubspec.bak
@@ -26,13 +28,13 @@ jobs:
           cp pubspec.bak pubspec.yaml
           flutter pub get
 
-            - name: License accept karo
+      - name: License accept karo
         run: yes | flutter doctor --android-licenses
 
-            - name: APK banao
+      - name: APK banao
         run: flutter build apk --release --verbose
 
-            - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: Sahin-AI-APK
           path: build/app/outputs/flutter-apk/app-release.apk

@@ -9,7 +9,7 @@ jobs:
         with:
           flutter-version: '3.22.0'
       - run: pip install flet
-      - run: flet build apk --project "sahin-ai" --product "Sahin AI" --icon "assets/icon.png"
+      - run: flet build apk --project "sahin-ai" --product "Sahin AI"
       - uses: actions/upload-artifact@v4
         with:
           name: Sahin-AI-APK

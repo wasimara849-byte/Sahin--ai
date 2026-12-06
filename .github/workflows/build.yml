@@ -20,6 +20,10 @@ jobs:
           flutter create --overwrite --org com.sahin.ai --project-name sahin_ai .
           cp main.dart.bak lib/main.dart
           cp pubspec.bak pubspec.yaml
+          sed -i 's/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle.kts || true
+          sed -i 's/minSdk = 21/minSdk = 23/g' android/app/build.gradle.kts || true
+          sed -i 's/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle || true
+          sed -i 's/minSdk 21/minSdk 23/g' android/app/build.gradle || true
           flutter pub get
       - name: APK banao
         run: flutter build apk --debug

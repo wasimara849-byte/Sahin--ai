@@ -7,18 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Java setup
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           flutter-version: '3.27.0'
-
       - name: Android folder banao
         run: |
           cp lib/main.dart main.dart.bak
@@ -26,14 +23,12 @@ jobs:
           flutter create --overwrite --org com.sahin.ai --project-name sahin_ai .
           cp main.dart.bak lib/main.dart
           cp pubspec.bak pubspec.yaml
+          sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application|' android/app/src/main/AndroidManifest.xml
           flutter pub get
-
       - name: License accept karo
         run: yes | flutter doctor --android-licenses
-
       - name: APK banao
-        run: flutter build apk --release --verbose
-
+        run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: Sahin-AI-APK

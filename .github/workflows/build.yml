@@ -6,28 +6,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Java setup karo
+      - name: Python setup
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Java setup
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Flutter setup karo
+      - name: Flutter setup
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          flutter-version: '3.24.0'
+          flutter-version: '3.27.0'
 
-      - name: Flet install karo
+      - name: Flet install
         run: |
           pip install flet
+          flet --version
           flutter doctor
-          flutter config --enable-android
 
       - name: APK banao
-        run: flet build apk --verbose --project "sahin-ai" --product "Sahin AI"
+        run: flet build apk --verbose
 
-      - name: APK upload karo
+      - name: APK upload
         uses: actions/upload-artifact@v4
         with:
           name: Sahin-AI-APK

@@ -13,17 +13,13 @@ jobs:
         with:
           channel: 'stable'
           flutter-version: '3.27.0'
-      - name: Fix
+      - name: Fix Android Folder
         run: |
-          cp lib/main.dart main.dart.bak
-          cp pubspec.yaml pubspec.bak
+          cp lib/main.dart /tmp/main.dart.bak
+          cp pubspec.yaml /tmp/pubspec.bak
           flutter create --overwrite --org com.sahin.ai --project-name sahin_ai .
-          cp main.dart.bak lib/main.dart
-          cp pubspec.bak pubspec.yaml
-          sed -i 's/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle.kts || true
-          sed -i 's/minSdk = 21/minSdk = 23/g' android/app/build.gradle.kts || true
-          sed -i 's/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle || true
-          sed -i 's/minSdk 21/minSdk 23/g' android/app/build.gradle || true
+          cp /tmp/main.dart.bak lib/main.dart
+          cp /tmp/pubspec.bak pubspec.yaml
           flutter pub get
       - name: APK banao
         run: flutter build apk --debug

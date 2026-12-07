@@ -20,7 +20,10 @@ jobs:
           flutter create --overwrite --org com.sahin.ai --project-name sahin_ai .
           cp /tmp/main.dart.bak lib/main.dart
           cp /tmp/pubspec.bak pubspec.yaml
+          sed -i 's/minSdkVersion 21/minSdkVersion 23/g' android/app/build.gradle || true
+          sed -i 's/minSdk 21/minSdk 23/g' android/app/build.gradle || true
           flutter pub get
+          flutter analyze || true
       - name: APK banao
         run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
